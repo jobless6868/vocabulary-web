@@ -15,7 +15,7 @@ export default function StudyPage() {
 
   async function start() {
     setMessage("Đang lấy từ...");
-    const response = await fetch(`/api/quiz?language=${language}`);
+    const response = await fetch(`/api/words/quiz?language=${language}`);
     if (!response.ok) return setMessage("Có lỗi, xem terminal.");
 
     const data: Question[] = await response.json();
