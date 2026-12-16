@@ -6,7 +6,7 @@ import { useState } from "react";
 type Question = { word: string; answer: string; options: string[] };
 
 export default function StudyPage() {
-  const [language, setLanguage] = useState("english");
+  const [language, setLanguage] = useState("");
   const [questions, setQuestions] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -47,16 +47,31 @@ export default function StudyPage() {
         {questions.length === 0 && (
           <div className="mt-6 space-y-4">
             <h1 className="text-3xl font-bold">Kiểm tra từ vựng</h1>
-            <select
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-              className="rounded border p-2"
-            >
-              <option value="english">English</option>
-              <option value="japanese">日本語</option>
-            </select>
+                        <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                { value: "english", label: "English", flag: "🇬🇧" },
+                { value: "japanese", label: "日本語", flag: "🇯🇵" },
+              ].map((item) => (
+                <button
+                  key={item.value}
+                  onClick={() => setLanguage(item.value)}
+                  className={`rounded-2xl border-2 p-6 text-xl font-bold transition hover:border-black ${
+                    language === item.value ? "border-black bg-gray-100" : "border-gray-200"
+                  }`}
+                >
+                  <span className="block text-4xl">{item.flag}</span>
+                  {item.label}
+                </button>
+              ))}
+            </div>
             <div>
-              <button onClick={start} className={button}>Kiểm tra 10 từ</button>
+              <button
+                onClick={start}
+                disabled={!language}
+                className={`${button} disabled:cursor-not-allowed disabled:bg-gray-300`}
+              >
+                Kiểm tra từ
+              </button>
             </div>
             <p>{message}</p>
           </div>

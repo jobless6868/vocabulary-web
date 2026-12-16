@@ -28,10 +28,6 @@ export default function UploadPage() {
       <h1 className="text-3xl font-bold">Thêm từ mới</h1>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-        <select name="language" className="block rounded border p-2">
-          <option value="english">English</option>
-          <option value="japanese">日本語</option>
-        </select>
         <input type="file" name="file" accept=".xlsx,.xls" required />
         <button className="block rounded bg-black px-6 py-3 text-white">Tải lên</button>
       </form>

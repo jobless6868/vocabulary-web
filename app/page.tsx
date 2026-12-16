@@ -14,12 +14,20 @@ export default function Home() {
             Học từ vựng mỗi ngày, tiến bộ từng ngày.
           </p>
 
-          <Link
-            href="/study"
-            className="mt-8 inline-block rounded-xl bg-black px-6 py-3 font-semibold text-white"
-          >
-            Bắt đầu học
-          </Link>
+            <div className="mt-8 flex justify-center gap-4">
+            <Link
+              href="/study"
+              className="rounded-xl bg-black px-6 py-3 font-semibold text-white transition hover:bg-gray-700"
+            >
+              Bắt đầu học
+            </Link>
+            <Link
+              href="/upload"
+              className="rounded-xl border-2 border-black px-6 py-3 font-semibold text-black transition hover:bg-black hover:text-white"
+            >
+              Thêm từ
+            </Link>
+          </div>
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
